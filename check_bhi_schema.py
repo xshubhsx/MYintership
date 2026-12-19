@@ -1,0 +1,12 @@
+import sqlite3, json, os
+DB = os.path.join(os.path.dirname(__file__), 'stockflow.db')
+print('DB_PATH:', DB)
+conn = sqlite3.connect(DB)
+cur = conn.execute("PRAGMA table_info(billing_history_items)")
+rows = cur.fetchall()
+print('PRAGMA_TABLE_INFO:', json.dumps(rows))
+cur = conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='billing_history_items'")
+print('CREATE_SQL:', cur.fetchone())
+cur = conn.execute("PRAGMA table_info(billing_history)")
+print('PRAGMA_billing_history:', json.dumps(cur.fetchall()))
+conn.close()
